@@ -18,7 +18,7 @@ export function getUserFacingError(err) {
       return {
         title: 'API unavailable',
         message:
-          'Cannot reach the CineGraph API. Confirm the server is running on port 5000.',
+          'Cannot reach the CineGraph API. Check your connection or confirm the server is running.',
         code,
         status,
         canRetry: true,

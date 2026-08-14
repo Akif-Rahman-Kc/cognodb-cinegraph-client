@@ -12,12 +12,10 @@
 import { sanitizeClientMessage } from '../utils/userFacingError.js';
 
 /**
- * Public API origin for production (set at build time on Vercel).
- * Example: https://cinegraph-api.onrender.com
- * Leave empty in local dev so Vite proxies /api → localhost:5000.
- * Never put CognoDB secrets in VITE_* variables.
+ * API Base URL for CineGraph backend service on Render.
  */
-const API_BASE = String(import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+export const API_BASE_URL = 'https://cognodb-cinegraph-server.onrender.com';
+
 /** Default request timeout (ms) */
 const DEFAULT_TIMEOUT_MS = 20_000;
 
@@ -47,7 +45,7 @@ async function request(path, options = {}) {
     acceptDegraded = false,
     ...fetchOptions
   } = options;
-  const url = `${API_BASE}${path}`;
+  const url = `${API_BASE_URL}${path}`;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
